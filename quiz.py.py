@@ -6,24 +6,25 @@ questions = [["Which part of the plant makes food?","a) Root", "b) Stem", "c) Fl
 
 score = 0
 
-for x in range(len(questions)):
-    question = random.choice(questions)
-    questions.remove(question)
-    for num in range(5):
-        print(question[num])
+random.shuffle(questions)
+
+
+for question in questions:
+    print("\n"+"-" * 50)
+    for item in question[:-1]:
+        print(item)
         
     i = input("\nEnter correct option from a, b, c, d or q to quit: ").lower()
 
-    if i == question[-1]:
-        score += 1
-        print("yes")
-        print(f"your score is {score}\n")
-
-
-    elif i == "q":
+    if i == "q":
         break
 
+    elif i == question[-1]:
+        score += 1
+        print("Yes")
+        print(f"your score is {score}\n")
+
     else:
-        print("no\n")
+        print(f"No, Correct answer is {question[-1]}\n")
 
 print(f"\nYour total score is {score}")
